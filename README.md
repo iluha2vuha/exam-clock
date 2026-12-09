@@ -6,7 +6,7 @@ The clock reads local time from the device. It does not synchronise the computer
 
 ## Appearance
 
-Open the colour dot in the lower-left corner. Glasgow Yellow is the default when no valid theme is saved. Featured also includes Black and White and Nixie Clock. Theme choices apply immediately and leave the picker open. Click outside, press Escape or choose Done to close it and keep the last selection. Display preferences stay in the current browser when storage is available.
+Open the colour dot in the lower-left corner. Glasgow Yellow is the default when no valid theme is saved. Featured also includes Black and White and Nixie Clock. Theme choices apply immediately and leave the picker open. Click outside, press Escape or use the close icon to close it and keep the last selection. Display preferences stay in the current browser when storage is available.
 
 ## Implementation
 

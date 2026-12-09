@@ -1,13 +1,15 @@
 import {test,expect} from '@playwright/test';
 const menu=p=>p.getByRole('dialog',{name:'Clock appearance'});
 const open=p=>p.getByRole('button',{name:'Clock appearance'}).click();
-const select=async(p,id)=>{await open(p);await menu(p).locator(`[data-theme="${id}"]`).click();await menu(p).getByRole('button',{name:'Done'}).click()};
+const select=async(p,id)=>{await open(p);await menu(p).locator(`[data-theme="${id}"]`).click();await menu(p).getByRole('button',{name:'Close theme menu'}).click()};
 const foreground=p=>p.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
 const fixed=async(p,iso)=>{await p.clock.setFixedTime(new Date(iso));await foreground(p)};
 test.beforeEach(async({page})=>{await page.goto('/');await expect(page.locator('#digital')).toHaveText(/^\d\d:\d\d:\d\d$/)});
 test('fresh start, featured order, outside click, Escape and unchanged selection',async({page:p})=>{
  await expect(p.locator('html')).toHaveAttribute('data-theme','Light Yellow');
  await open(p);await expect(menu(p).locator('section h2').first()).toHaveText('Featured');
+ await expect(menu(p).getByRole('button',{name:/apply|done/i})).toHaveCount(0);
+ await expect(menu(p).locator('form')).toHaveCount(0);
  const options=menu(p).locator('#featured-themes button');
  await expect(options).toHaveCount(3);
  for(const [i,name] of ['Glasgow Yellow','Black and White','Nixie Clock'].entries())await expect(options.nth(i)).toContainText(name);
@@ -85,7 +87,7 @@ test('reduced motion, engravings and narrow portrait / short landscape layouts',
  await expect(p.locator('#workshop')).toHaveAttribute('quiet','');
  await p.getByLabel('Moon engraving').click();await expect(p.getByLabel('Moon engraving')).toHaveAttribute('aria-pressed','true');
  await p.getByLabel('Paw engraving').click();await expect(p.getByLabel('Paw engraving')).toHaveAttribute('aria-pressed','true');
- for(const [width,height] of [[320,568],[667,375]]){
+ for(const [width,height] of [[320,568],[667,375],[320,220]]){
   await p.setViewportSize({width,height});await open(p);
   const r=await menu(p).boundingBox();expect(r.x).toBeGreaterThanOrEqual(0);expect(r.x+r.width).toBeLessThanOrEqual(width+1);
   expect(r.y).toBeGreaterThanOrEqual(0);expect(r.y+r.height).toBeLessThanOrEqual(height+1);
@@ -104,10 +106,50 @@ test('preview multiple themes before dismissing and keep the last one',async({pa
  await open(p);
  for(const id of ['Projector','Nixie Workshop','Dark Purple']){
   const choice=menu(p).locator('[data-theme="'+id+'"]');
-  await choice.click();await expect(menu(p)).toBeVisible();
+  if(id==='Dark Purple')await choice.press('Enter');else await choice.click();
+  await expect(menu(p)).toBeVisible();
   await expect(choice).toHaveAttribute('aria-pressed','true');
   await expect(p.locator('html')).toHaveAttribute('data-theme',id);
  }
  await p.mouse.click(900,100);await expect(menu(p)).toBeHidden();
  await p.reload();await expect(p.locator('html')).toHaveAttribute('data-theme','Dark Purple');
+});
+
+test.describe('touch picker',()=>{
+ test.use({hasTouch:true,viewport:{width:390,height:740}});
+ test('tap to preview, dismiss on backdrop, retain selection and restore focus',async({page:p})=>{
+  const dot=p.getByRole('button',{name:'Clock appearance'});
+  await dot.tap();
+  await menu(p).locator('[data-theme="Projector"]').tap();
+  await menu(p).locator('[data-theme="Light Yellow"]').tap();
+  await expect(menu(p)).toBeVisible();
+  await p.touchscreen.tap(380,20);
+  await expect(menu(p)).toBeHidden();await expect(dot).toBeFocused();
+  await p.reload();await expect(p.locator('html')).toHaveAttribute('data-theme','Light Yellow');
+ });
+});
+
+test('clock correction during a frame cannot postpone the following tick by an hour',async({page:p})=>{
+ const delay=await p.evaluate(()=>{
+  const originalNow=Date.now, originalTimer=window.setTimeout;
+  let scheduled;
+  try{
+   Date.now=()=>originalNow()-3600000;
+   window.setTimeout=(callback,ms,...args)=>{scheduled=ms;return originalTimer(callback,ms,...args)};
+   window.dispatchEvent(new Event('focus'));
+   return scheduled;
+  }finally{Date.now=originalNow;window.setTimeout=originalTimer}
+ });
+ expect(delay).toBe(1000);
+});
+test('ambient motion changes in-session even when storage is blocked',async({page:p})=>{
+ await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('disabled')}}));
+ await p.emulateMedia({reducedMotion:'no-preference'});await p.reload();
+ await open(p);await menu(p).locator('[data-theme="Nixie Workshop"]').click();
+ const motion=menu(p).getByRole('switch',{name:'Ambient motion'});
+ await motion.click();await expect(motion).toHaveAttribute('aria-checked','false');
+ await expect(p.locator('#workshop')).toHaveAttribute('quiet','');
+ await menu(p).locator('[data-theme="Projector"]').click();
+ await menu(p).locator('[data-theme="Nixie Workshop"]').click();
+ await expect(motion).toHaveAttribute('aria-checked','false');
 });

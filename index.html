@@ -7,8 +7,8 @@ header{position:relative;height:0}
 #clock{width:100%;height:100%;min-height:0;display:block}.num{font-size:24px;fill:var(--ink);font-weight:480}.digital{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:64px;fill:var(--accent);font-weight:550;font-variant-numeric:tabular-nums}
 button{font:inherit;cursor:pointer;touch-action:manipulation}#palette{position:fixed;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;color:var(--muted)}
 #palette{left:max(4px,env(safe-area-inset-left));bottom:max(4px,env(safe-area-inset-bottom))}#palette:before,.swatch{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--face),0 0 0 3px var(--muted)}
-button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent)}dialog{border:1px solid var(--muted);background:var(--face);color:var(--ink);border-radius:18px;width:min(360px,92vw);padding:16px}dialog::backdrop{background:#0006}textarea{width:100%;resize:vertical;min-height:85px;font:inherit;padding:10px;border:1px solid var(--muted);border-radius:10px;background:var(--bg);color:inherit}.controls{display:flex;justify-content:space-between;margin-top:12px}.controls button{width:44px;height:44px;border:0;border-radius:50%;font-size:22px;background:var(--bg);color:var(--ink)}.controls button:last-child{background:var(--accent);color:var(--bg)}
-#appearance{margin:auto auto max(52px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:min(335px,94vw);max-height:78dvh;overflow:auto}.themes{display:grid;grid-template-columns:1fr 1fr;gap:4px}.themes button,#handsMode{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;text-align:left;padding:7px;font-size:14px}#appearance h2{font-size:15px;font-weight:650;margin:0 0 8px}#appearance section+section{margin-top:16px}.themes button{min-width:0;overflow-wrap:anywhere}.themes [aria-pressed=true]{border-color:var(--accent)}.swatch{flex:none;width:13px;height:13px;background:var(--sample)}#handsMode{width:100%;margin-top:8px;border-top:1px solid var(--muted);border-radius:0;justify-content:space-between}#handsMode:after{content:'○'}#handsMode[aria-pressed=true]:after{content:'●';color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent)}dialog{border:1px solid var(--muted);background:var(--face);color:var(--ink);border-radius:18px;width:min(360px,92vw);padding:16px}dialog::backdrop{background:#0006}
+#appearance{margin:auto auto max(52px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:min(335px,94vw);max-height:min(78dvh,calc(100dvh - max(52px,env(safe-area-inset-bottom)) - 8px));overflow:auto}.themes{display:grid;grid-template-columns:1fr 1fr;gap:4px}.themes button,#handsMode{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;text-align:left;padding:7px;font-size:14px}#appearance h2{font-size:15px;font-weight:650;margin:0 0 8px}#appearance section+section{margin-top:16px}.themes button{min-width:0;overflow-wrap:anywhere}.themes [aria-pressed=true]{border-color:var(--accent)}.swatch{flex:none;width:13px;height:13px;background:var(--sample)}#handsMode{width:100%;margin-top:8px;border-top:1px solid var(--muted);border-radius:0;justify-content:space-between}#handsMode:after{content:'○'}#handsMode[aria-pressed=true]:after{content:'●';color:var(--accent)}
 @font-face{font-family:"Noto Sans";src:url("fonts/NotoSans.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
 .university-mark{display:none}
 [data-glasgow] body,[data-glasgow] .digital{font-family:"Noto Sans",sans-serif}
@@ -19,7 +19,7 @@ header{height:0}
 header .university-mark{position:absolute;top:0;left:0}
 header .university-mark[data-crowded]{visibility:hidden}
 .themes [aria-pressed=true]::after{content:"✓";margin-left:auto;font-weight:700}
-[data-glasgow] #entry::placeholder{color:var(--ink);opacity:.86}
+
 
 #digital-stage{display:none;min-height:0;min-width:0;place-items:center;container-type:size}
 :is([data-display=flip],[data-display=projector]) #digital-stage{display:grid}
@@ -58,7 +58,7 @@ header .university-mark[data-crowded]{visibility:hidden}
 [data-no-seconds][data-display=projector] #projection{width:min(91cqw,245cqh)}
 [data-no-seconds] #digital{font-size:82px}
 #appearance h3{font-size:14px;font-weight:550;margin:0 0 6px}#workshop{display:none;min-height:0}[data-display=nixie] #workshop{display:block}[data-display=nixie] :is(#clock,#handsMode){display:none}
-#featured-themes button:first-child{grid-column:1/-1}#featured-themes small{font-size:11px;border:1px solid var(--muted);border-radius:6px;padding:2px 6px}#appearance .display-settings{margin-top:12px}#featured-themes .swatch{flex-shrink:0}</style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><linearGradient id="rose-face" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#40233b"/><stop offset="1" stop-color="#281627"/></linearGradient>
+#featured-themes button:first-child{grid-column:1/-1}#featured-themes small{font-size:11px;border:1px solid var(--muted);border-radius:6px;padding:2px 6px}#appearance .display-settings{margin-top:12px}#featured-themes .swatch{flex-shrink:0}.menu-heading{display:flex;align-items:center;justify-content:space-between;margin-top:-8px}#appearance .menu-heading h2{margin:0}#close-menu{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink);border-radius:8px}</style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><linearGradient id="rose-face" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#40233b"/><stop offset="1" stop-color="#281627"/></linearGradient>
 <!-- Key out the sampled navy matte at display time. The source artwork stays intact. -->
 <filter id="clear-logo-matte" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
 <feFlood flood-color="#00144f" result="matte"/><feBlend in="SourceGraphic" in2="matte" mode="difference"/>
@@ -69,7 +69,7 @@ header .university-mark[data-crowded]{visibility:hidden}
 <g id="marks" stroke-linecap="round"></g><g id="numbers" class="num" text-anchor="middle" dominant-baseline="central"></g>
 <g stroke-linecap="round"><path id="hour" d="M240 71V110" stroke="var(--other)" stroke-width="9"/><path id="minute" d="M240 33V68" stroke="var(--ink)" stroke-width="5"/></g>
 <text id="digital" class="digital" x="240" y="240" textLength="286" lengthAdjust="spacingAndGlyphs" dominant-baseline="central" text-anchor="middle" style="paint-order:stroke;stroke:var(--face);stroke-width:7px;stroke-linejoin:round"></text>
-</svg><nixie-clock id="workshop" role="group" aria-label="Nixie Clock"></nixie-clock><div id="digital-stage" role="img" aria-label="Local clock"><div id="flip" aria-hidden="true"></div><svg id="projection" viewBox="-4 -4 396 104" aria-hidden="true" fill="#ffffff"></svg></div></main><button id="palette" aria-label="Clock appearance" aria-haspopup="dialog"></button><dialog id="appearance" aria-label="Clock appearance"><section aria-labelledby="featured-label"><h2 id="featured-label">Featured</h2><div class="themes" id="featured-themes"></div></section><div class="display-settings"><button id="seconds" class="setting" role="switch" aria-checked="true">Show seconds</button><button id="workshop-motion" class="setting" role="switch" aria-checked="true" hidden>Ambient motion</button><button id="uni-view" class="setting" role="switch" aria-checked="false">Digital view</button></div><section aria-labelledby="other-label"><h2 id="other-label">All other themes</h2><section aria-labelledby="glasgow-label"><h3 id="glasgow-label">University of Glasgow</h3><div class="themes" id="glasgow-themes"></div></section><section aria-labelledby="more-label"><h3 id="more-label">Clock styles and editor palettes</h3><div class="themes" id="themes"></div></section></section><button id="handsMode" aria-pressed="true">Hand tips only</button><form method="dialog" class="controls"><button aria-label="Done">✓</button></form></dialog><script>
+</svg><nixie-clock id="workshop" role="group" aria-label="Nixie Clock"></nixie-clock><div id="digital-stage" role="img" aria-label="Local clock"><div id="flip" aria-hidden="true"></div><svg id="projection" viewBox="-4 -4 396 104" aria-hidden="true" fill="#ffffff"></svg></div></main><button id="palette" aria-label="Clock appearance" aria-haspopup="dialog"></button><dialog id="appearance" aria-label="Clock appearance"><section aria-labelledby="featured-label"><div class="menu-heading"><h2 id="featured-label">Featured</h2><button type="button" id="close-menu" aria-label="Close theme menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div class="themes" id="featured-themes"></div></section><div class="display-settings"><button id="seconds" class="setting" role="switch" aria-checked="true">Show seconds</button><button id="workshop-motion" class="setting" role="switch" aria-checked="true" hidden>Ambient motion</button><button id="uni-view" class="setting" role="switch" aria-checked="false">Digital view</button></div><section aria-labelledby="other-label"><h2 id="other-label">All other themes</h2><section aria-labelledby="glasgow-label"><h3 id="glasgow-label">University of Glasgow</h3><div class="themes" id="glasgow-themes"></div></section><section aria-labelledby="more-label"><h3 id="more-label">Clock styles and editor palettes</h3><div class="themes" id="themes"></div></section></section><button id="handsMode" aria-pressed="true">Hand tips only</button></dialog><script>
 'use strict';
 const el=id=>document.getElementById(id);
 const palettes=[
@@ -122,13 +122,14 @@ function chooseDisplay(name,view){
 }
 let workshopModule;
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let workshopMotion=pref('workshopMotion')!=='false';
 function syncWorkshopMotion(){
- const on=pref('workshopMotion')!=='false'&&!motionPreference.matches;
+ const on=workshopMotion&&!motionPreference.matches;
  el('workshop').toggleAttribute('quiet',!on);
  el('workshop-motion').setAttribute('aria-checked',String(on));el('workshop-motion').disabled=motionPreference.matches;
 }
 motionPreference.addEventListener('change',syncWorkshopMotion);
-el('workshop-motion').onclick=()=>{pref('workshopMotion',String(el('workshop-motion').getAttribute('aria-checked')!=='true'));syncWorkshopMotion()};
+el('workshop-motion').onclick=()=>{workshopMotion=!workshopMotion;pref('workshopMotion',String(workshopMotion));syncWorkshopMotion()};
 let currentTheme,universityView=pref('universityView');
 function theme(name){
  const row=resolveTheme(name);
@@ -171,6 +172,7 @@ layoutObserver.observe(dial);layoutObserver.observe(mark);
 theme(pref('theme'));
 el('uni-view').onclick=()=>{universityView=document.documentElement.dataset.display==='dial'?'digital':'analogue';pref('universityView',universityView);theme(currentTheme);fitMark();draw()};
 el('palette').onclick=()=>appearance.showModal();
+el('close-menu').onclick=()=>appearance.close();
 function onBackdrop(event){
  if(event.target!==appearance)return false;
  const rect=appearance.getBoundingClientRect();
@@ -247,7 +249,7 @@ function draw(){
  const [ha,ma]=angles(h*3600+m*60+s);
  el('hour').setAttribute('transform','rotate('+ha+' 240 240)');el('minute').setAttribute('transform','rotate('+ma+' 240 240)');
  renderDigital(v);el('digital').textContent=v;el('clock').setAttribute('aria-label','Local time '+v);
- if(!document.hidden)wake=setTimeout(draw,Math.max(0,d.getTime()-d.getMilliseconds()+1000-Date.now()));
+ if(!document.hidden)wake=setTimeout(draw,Math.min(1000,Math.max(0,d.getTime()-d.getMilliseconds()+1000-Date.now())));
 }
 draw();document.addEventListener('visibilitychange',draw);window.addEventListener('pageshow',draw);window.addEventListener('focus',draw);
 async function useNativeAngles(){try{

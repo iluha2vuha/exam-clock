@@ -137,9 +137,11 @@ function theme(name){
  el('workshop-motion').hidden=mode!=='nixie';
  if(mode==='nixie'){
   syncWorkshopMotion();
-  workshopModule??=import('./nixie.mjs').then(()=>draw()).catch(()=>{workshopModule=null;if(currentTheme==='Nixie Workshop'){root.dataset.display='projector';draw()}});
+  workshopModule??=import('./nixie.mjs').then(()=>{
+   if(currentTheme==='Nixie Workshop'){root.dataset.display='nixie';draw()}
+  }).catch(()=>{workshopModule=null;if(currentTheme==='Nixie Workshop'){root.dataset.display='projector';draw()}});
  }
- root.dataset.display=mode;root.dataset.theme=currentTheme;
+ root.dataset.display=(mode==='nixie'&&!customElements.get('nixie-clock'))?'projector':mode;root.dataset.theme=currentTheme;
  root.toggleAttribute('data-glasgow',isUniversity(currentTheme));
  el('uni-view').hidden=!isUniversity(currentTheme);
  el('uni-view').setAttribute('aria-checked',String(mode==='projector'));
@@ -212,7 +214,10 @@ for(let i=0;i<6;i++){
 function renderDigital(v){
  const mode=document.documentElement.dataset.display;
  if(mode==='dial')return;
- if(mode==='nixie'){el('workshop').setTime?.(v);return}
+ if(mode==='nixie'){
+  try{el('workshop').setTime(v);return}
+  catch{document.documentElement.dataset.display='projector';return renderDigital(v)}
+ }
  el('digital-stage').setAttribute('aria-label','Local time '+v);
  Array.from(v.replaceAll(':','')).forEach((num,i)=>{
   if(mode==='projector'){
@@ -242,7 +247,7 @@ function draw(){
  const [ha,ma]=angles(h*3600+m*60+s);
  el('hour').setAttribute('transform','rotate('+ha+' 240 240)');el('minute').setAttribute('transform','rotate('+ma+' 240 240)');
  renderDigital(v);el('digital').textContent=v;el('clock').setAttribute('aria-label','Local time '+v);
- if(!document.hidden)wake=setTimeout(draw,1000-Date.now()%1000);
+ if(!document.hidden)wake=setTimeout(draw,Math.max(0,d.getTime()-d.getMilliseconds()+1000-Date.now()));
 }
 draw();document.addEventListener('visibilitychange',draw);window.addEventListener('pageshow',draw);window.addEventListener('focus',draw);
 async function useNativeAngles(){try{

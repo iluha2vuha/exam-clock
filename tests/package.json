@@ -1,0 +1,6 @@
+{
+  "name": "exam-clock-tests",
+  "private": true,
+  "scripts": {"test": "node verify.mjs && playwright test"},
+  "devDependencies": {"@playwright/test": "1.60.0"}
+}

@@ -1,6 +1,6 @@
-<!doctype html><html lang="en" data-glasgow><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e1a"><title>timer</title>
+<!doctype html><html lang="en" data-glasgow><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#011451"><title>timer</title>
 <style>
-:root{--bg:#080e1a;--face:#101a2a;--ink:#c0c7cf;--accent:#c2bba4;--muted:#65798d;--other:#97a9b4;color-scheme:dark}
+:root{--bg:#011451;--face:#011451;--ink:#ffffff;--accent:#F2D25C;--muted:#F2D25C;--other:#F2D25C;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 header{position:relative;height:0}
@@ -58,7 +58,7 @@ header .university-mark[data-crowded]{visibility:hidden}
 [data-no-seconds][data-display=projector] #projection{width:min(91cqw,245cqh)}
 [data-no-seconds] #digital{font-size:82px}
 #appearance h3{font-size:14px;font-weight:550;margin:0 0 6px}#workshop{display:none;min-height:0}[data-display=nixie] #workshop{display:block}[data-display=nixie] :is(#clock,#handsMode){display:none}
-</style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><linearGradient id="rose-face" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#40233b"/><stop offset="1" stop-color="#281627"/></linearGradient>
+#featured-themes button:first-child{grid-column:1/-1}#featured-themes small{font-size:11px;border:1px solid var(--muted);border-radius:6px;padding:2px 6px}#appearance .display-settings{margin-top:12px}#featured-themes .swatch{flex-shrink:0}</style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><linearGradient id="rose-face" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#40233b"/><stop offset="1" stop-color="#281627"/></linearGradient>
 <!-- Key out the sampled navy matte at display time. The source artwork stays intact. -->
 <filter id="clear-logo-matte" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
 <feFlood flood-color="#00144f" result="matte"/><feBlend in="SourceGraphic" in2="matte" mode="difference"/>
@@ -69,7 +69,7 @@ header .university-mark[data-crowded]{visibility:hidden}
 <g id="marks" stroke-linecap="round"></g><g id="numbers" class="num" text-anchor="middle" dominant-baseline="central"></g>
 <g stroke-linecap="round"><path id="hour" d="M240 71V110" stroke="var(--other)" stroke-width="9"/><path id="minute" d="M240 33V68" stroke="var(--ink)" stroke-width="5"/></g>
 <text id="digital" class="digital" x="240" y="240" textLength="286" lengthAdjust="spacingAndGlyphs" dominant-baseline="central" text-anchor="middle" style="paint-order:stroke;stroke:var(--face);stroke-width:7px;stroke-linejoin:round"></text>
-</svg><nixie-clock id="workshop" role="group" aria-label="Nixie Workshop clock"></nixie-clock><div id="digital-stage" role="img" aria-label="Local clock"><div id="flip" aria-hidden="true"></div><svg id="projection" viewBox="-4 -4 396 104" aria-hidden="true" fill="#ffffff"></svg></div></main><button id="palette" aria-label="Clock appearance" aria-haspopup="dialog"></button><dialog id="appearance" aria-label="Clock appearance"><div class="display-settings"><button id="seconds" class="setting" role="switch" aria-checked="true">Show seconds</button><button id="workshop-motion" class="setting" role="switch" aria-checked="true" hidden>Ambient motion</button><button id="uni-view" class="setting" role="switch" aria-checked="false">Digital view</button></div><section aria-labelledby="glasgow-label"><h2 id="glasgow-label">University of Glasgow</h2><div class="themes" id="glasgow-themes"></div></section><section aria-labelledby="other-label"><h2 id="other-label">Other themes</h2><section aria-labelledby="featured-label"><h3 id="featured-label">Featured</h3><div class="themes" id="featured-themes"></div></section><section aria-labelledby="more-label"><h3 id="more-label">More themes</h3><div class="themes" id="themes"></div></section></section><button id="handsMode" aria-pressed="true">Hand tips only</button><form method="dialog" class="controls"><button aria-label="Done">✓</button></form></dialog><script>
+</svg><nixie-clock id="workshop" role="group" aria-label="Nixie Clock"></nixie-clock><div id="digital-stage" role="img" aria-label="Local clock"><div id="flip" aria-hidden="true"></div><svg id="projection" viewBox="-4 -4 396 104" aria-hidden="true" fill="#ffffff"></svg></div></main><button id="palette" aria-label="Clock appearance" aria-haspopup="dialog"></button><dialog id="appearance" aria-label="Clock appearance"><section aria-labelledby="featured-label"><h2 id="featured-label">Featured</h2><div class="themes" id="featured-themes"></div></section><div class="display-settings"><button id="seconds" class="setting" role="switch" aria-checked="true">Show seconds</button><button id="workshop-motion" class="setting" role="switch" aria-checked="true" hidden>Ambient motion</button><button id="uni-view" class="setting" role="switch" aria-checked="false">Digital view</button></div><section aria-labelledby="other-label"><h2 id="other-label">All other themes</h2><section aria-labelledby="glasgow-label"><h3 id="glasgow-label">University of Glasgow</h3><div class="themes" id="glasgow-themes"></div></section><section aria-labelledby="more-label"><h3 id="more-label">Clock styles and editor palettes</h3><div class="themes" id="themes"></div></section></section><button id="handsMode" aria-pressed="true">Hand tips only</button><form method="dialog" class="controls"><button aria-label="Done">✓</button></form></dialog><script>
 'use strict';
 const el=id=>document.getElementById(id);
 const palettes=[
@@ -106,7 +106,15 @@ for(const [name,shade] of brandColours){
 }
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem('clock.'+k);localStorage.setItem('clock.'+k,v)}catch{}};
 const appearance=el('appearance');
-const featured=new Set(['Projector','Pink Symphony','Nixie Workshop']);
+const defaultTheme='Light Yellow';
+const featured=[defaultTheme,'Projector','Nixie Workshop'];
+const labels=new Map([
+ [defaultTheme,'Glasgow Yellow'],['Projector','Black and White'],['Nixie Workshop','Nixie Clock'],
+ ['University of Glasgow','Glasgow Midnight'],['Glasgow Projector','Glasgow Blue and White'],['Retro Flip','Retro Flip Clock']
+]);
+function themeLabel(id){return labels.get(id)||(glasgowVariants.has(id)?'Official '+id:id)}
+function resolveTheme(id){return palettes.find(([name])=>name===id)||palettes.find(([name])=>name===defaultTheme)}
+
 function isUniversity(name){return name==='University of Glasgow'||name==='Glasgow Projector'||glasgowVariants.has(name)}
 function chooseDisplay(name,view){
  if(isUniversity(name))return (view==='digital'||(view!=='analogue'&&name==='Glasgow Projector'))?'projector':'dial';
@@ -123,7 +131,7 @@ motionPreference.addEventListener('change',syncWorkshopMotion);
 el('workshop-motion').onclick=()=>{pref('workshopMotion',String(el('workshop-motion').getAttribute('aria-checked')!=='true'));syncWorkshopMotion()};
 let currentTheme,universityView=pref('universityView');
 function theme(name){
- const row=palettes.find(p=>p[0]===name)||palettes[0];
+ const row=resolveTheme(name);
  currentTheme=row[0];
  const root=document.documentElement,mode=chooseDisplay(currentTheme,universityView);
  el('workshop-motion').hidden=mode!=='nixie';
@@ -136,7 +144,15 @@ function theme(name){
  el('uni-view').hidden=!isUniversity(currentTheme);
  el('uni-view').setAttribute('aria-checked',String(mode==='projector'));
  ['bg','face','ink','accent','muted','other'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,row[i+1]));document.documentElement.style.colorScheme=(!glasgowVariants.has(row[0])&&row[0].includes('Light'))?'light':'dark';document.querySelector('meta[name="theme-color"]').content=row[1];for(const b of appearance.querySelectorAll('.themes button'))b.setAttribute('aria-pressed',b.dataset.theme===row[0])}
-for(const [name,,,,accent] of palettes){const b=document.createElement('button'),dot=document.createElement('span');dot.className='swatch';dot.style.setProperty('--sample',glasgowVariants.get(name)||accent);b.dataset.theme=name;b.append(dot,name==='University of Glasgow'?'Glasgow Original':glasgowVariants.has(name)?'Official '+name:name);b.onclick=()=>{theme(name);pref('theme',name);appearance.close();draw()};el((glasgowVariants.has(name)||name==='University of Glasgow'||name==='Glasgow Projector')?'glasgow-themes':featured.has(name)?'featured-themes':'themes').append(b)}
+// Keep stored identifiers stable when changing names or moving a theme.
+for(const name of [...featured,...palettes.map(row=>row[0]).filter(id=>!featured.includes(id))]){
+ const b=document.createElement('button'),dot=document.createElement('span');
+ dot.className='swatch';dot.style.setProperty('--sample',glasgowVariants.get(name)||resolveTheme(name)[4]);
+ b.dataset.theme=name;b.append(dot,themeLabel(name));
+ if(name===defaultTheme){const badge=document.createElement('small');badge.textContent='Official Theme';b.append(badge)}
+ b.onclick=()=>{theme(name);pref('theme',name);appearance.close();draw()};
+ el(featured.includes(name)?'featured-themes':isUniversity(name)?'glasgow-themes':'themes').append(b);
+}
 // Preserve the full-size dial. Hide the floating mark only if its rectangle
 // would cross the circle. A populated heading always keeps the mark in flow.
 const mark=document.querySelector('.university-mark'), dial=el('clock');

@@ -1,6 +1,6 @@
-# Exam Clock
+# Illia Clock
 
-[Open the clock](https://iluha2vuha.github.io/exam-clock/).
+[Illia Clock by iluha2vuha](https://iluha2vuha.github.io/exam-clock/) is a free, full-screen exam-room clock. You might also know it as the iluha 2 vuha clock.
 
 The clock reads local time from the device. It does not synchronise the computer with an external time service. Before an exam, check the device clock and time zone, keep the display awake, and keep a second time source available.
 

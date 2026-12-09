@@ -1,0 +1,192 @@
+<!doctype html><html lang="en" data-glasgow><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e1a"><title>timer</title>
+<style>
+:root{--bg:#080e1a;--face:#101a2a;--ink:#c0c7cf;--accent:#c2bba4;--muted:#65798d;--other:#97a9b4;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{position:relative}h1{font-size:clamp(20px,3vw,44px);font-weight:520;text-align:center;white-space:pre-line;overflow-wrap:anywhere;margin:0;max-height:30vh;overflow:auto}h1:not(:empty){padding:6px 48px}
+#clock{width:100%;height:100%;min-height:0;display:block}.num{font-size:24px;fill:var(--ink);font-weight:480}.digital{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:64px;fill:var(--accent);font-weight:550;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;touch-action:manipulation}#edit,#palette{position:fixed;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;color:var(--muted)}
+#edit{right:max(4px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top))}#edit svg{width:19px}#palette{left:max(4px,env(safe-area-inset-left));bottom:max(4px,env(safe-area-inset-bottom))}#palette:before,.swatch{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--face),0 0 0 3px var(--muted)}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent)}dialog{border:1px solid var(--muted);background:var(--face);color:var(--ink);border-radius:18px;width:min(360px,92vw);padding:16px}dialog::backdrop{background:#0006}textarea{width:100%;resize:vertical;min-height:85px;font:inherit;padding:10px;border:1px solid var(--muted);border-radius:10px;background:var(--bg);color:inherit}.controls{display:flex;justify-content:space-between;margin-top:12px}.controls button{width:44px;height:44px;border:0;border-radius:50%;font-size:22px;background:var(--bg);color:var(--ink)}.controls button:last-child{background:var(--accent);color:var(--bg)}
+#appearance{margin:auto auto max(52px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:min(335px,94vw);max-height:78dvh;overflow:auto}.themes{display:grid;grid-template-columns:1fr 1fr;gap:4px}.themes button,#handsMode{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;text-align:left;padding:7px;font-size:14px}#appearance h2{font-size:15px;font-weight:650;margin:0 0 8px}#appearance section+section{margin-top:16px}.themes button{min-width:0;overflow-wrap:anywhere}.themes [aria-pressed=true]{border-color:var(--accent)}.swatch{flex:none;width:13px;height:13px;background:var(--sample)}#handsMode{width:100%;margin-top:8px;border-top:1px solid var(--muted);border-radius:0;justify-content:space-between}#handsMode:after{content:'○'}#handsMode[aria-pressed=true]:after{content:'●';color:var(--accent)}
+@font-face{font-family:"Noto Sans";src:url("fonts/NotoSans.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
+.university-mark{display:none}
+[data-glasgow] body,[data-glasgow] .digital{font-family:"Noto Sans",sans-serif}
+[data-glasgow] .digital,[data-glasgow] h1{font-weight:600}
+[data-glasgow] .university-mark{display:block;position:relative;overflow:hidden;width:clamp(150px,15vw,240px);aspect-ratio:2.5;pointer-events:none;margin:clamp(12px,1.8vw,25px)}
+.university-mark img{filter:url(#clear-logo-matte);width:120%;height:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+[data-glasgow] header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+[data-glasgow] h1:not(:empty){padding:0 48px 0 8px;text-align:left}
+@media (max-width:560px){[data-glasgow] header{grid-template-columns:1fr}[data-glasgow] h1:not(:empty){padding:0 12px 8px;text-align:center}}
+/* An empty heading reserves no rows. Float the mark in the unused corner. */
+header:has(#names:empty){height:0}
+header:has(#names:empty) .university-mark{position:absolute;top:0;left:0}
+header:has(#names:empty) .university-mark[data-crowded]{visibility:hidden}
+.themes [aria-pressed=true]::after{content:"✓";margin-left:auto;font-weight:700}
+[data-glasgow] #entry::placeholder{color:var(--ink);opacity:.86}
+
+#digital-stage{display:none;min-height:0;min-width:0;place-items:center;container-type:size}
+:is([data-display=flip],[data-display=projector]) #digital-stage{display:grid}
+:is([data-display=flip],[data-display=projector]) :is(#clock,#handsMode){display:none}
+#flip,#projection{display:none}
+[data-display=projector] main{background:var(--bg)}
+[data-glasgow][data-display=projector] .university-mark[data-crowded]{visibility:visible}
+[data-glasgow][data-display=projector] #digital-stage{padding-block:clamp(44px,8dvh,100px)}
+[data-display=projector] #projection{display:block;width:min(91cqw,420cqh);height:auto;fill:#fff}
+[data-display=flip] main{background:radial-gradient(ellipse at center,#29221b,#151311 70%)}
+[data-display=flip] #flip{display:flex;align-items:center;gap:.075em;font-size:min(14.7cqw,60cqh);font-weight:650;line-height:1;font-family:"Noto Sans",sans-serif;font-variant-numeric:tabular-nums;perspective:900px}
+.tile{position:relative;width:.77em;height:1.32em;border-radius:.07em;box-shadow:0 .025em .035em #000a;perspective:5em}
+.half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;backface-visibility:hidden;background:#332f2b;color:#f1dfbd}
+.half.top{top:0;border-radius:.07em .07em 0 0;background:linear-gradient(#474138,#35312c);transform-origin:bottom}
+.half.bottom{bottom:0;border-radius:0 0 .07em .07em;background:linear-gradient(#2e2b27,#3b3730);transform-origin:top}
+.half i{font-style:normal;position:absolute;inset-inline:0;height:200%;display:grid;place-items:center}
+.top i{top:0}.bottom i{bottom:0}
+.tile::after{content:"";position:absolute;top:50%;height:max(1px,.013em);width:100%;background:#151311;z-index:4}
+.separator{font-size:.42em;color:#baa382;transform:translateY(-.08em)}
+@keyframes fold-away{to{transform:rotateX(-90deg)}}@keyframes fold-in{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.tile.turn .leaf.top{z-index:3;animation:fold-away 125ms ease-in forwards}
+.tile.turn .leaf.bottom{z-index:2;animation:fold-in 130ms 125ms ease-out both}
+.tile:not(.turn) .leaf{display:none}
+@media(prefers-reduced-motion:reduce){.tile.turn .leaf{display:none;animation:none}}
+
+#seconds{position:fixed;left:calc(max(4px,env(safe-area-inset-left)) + 46px);bottom:max(4px,env(safe-area-inset-bottom));z-index:2;height:44px;min-width:52px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center}
+#seconds span{display:flex;align-items:center;justify-content:space-between;gap:4px;border:1px solid var(--muted);border-radius:20px;padding:3px 5px;font:600 12px/1.2 sans-serif;font-variant-numeric:tabular-nums}
+#seconds span:after{content:"";width:10px;height:10px;box-sizing:border-box;border:1px solid currentColor;border-radius:50%}#seconds[aria-checked=true] span:after{background:var(--accent)}
+[data-no-seconds] .seconds-part{display:none}
+[data-no-seconds][data-display=flip] #flip{font-size:min(23cqw,60cqh)}
+[data-no-seconds][data-display=projector] #projection{width:min(91cqw,245cqh)}
+[data-no-seconds] #digital{font-size:82px}
+</style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs>
+<!-- Key out the sampled navy matte at display time. The source artwork stays intact. -->
+<filter id="clear-logo-matte" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feFlood flood-color="#00144f" result="matte"/><feBlend in="SourceGraphic" in2="matte" mode="difference"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 12 12 0 -0.9" result="coverage"/>
+<feComposite in="SourceGraphic" in2="coverage" operator="in"/>
+</filter></defs></svg><main><header><div class="university-mark"><img src="glasgow-logo.png" alt="University of Glasgow" width="1400" height="1000"></div><h1 id="names"></h1><button id="edit" aria-label="Edit exam names" title="Edit exam names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="m4 20 1-5L16 4a2.1 2.1 0 0 1 4 4L9 19Z"/><path d="m14 6 4 4"/></svg></button></header><svg viewBox="9 9 462 462" role="img" aria-label="Local clock" id="clock">
+<circle cx="240" cy="240" r="229" fill="var(--face)" stroke="var(--muted)" stroke-width="1.5"/>
+<g id="marks" stroke-linecap="round"></g><g id="numbers" class="num" text-anchor="middle" dominant-baseline="central"></g>
+<g stroke-linecap="round"><path id="hour" d="M240 71V110" stroke="var(--other)" stroke-width="9"/><path id="minute" d="M240 33V68" stroke="var(--ink)" stroke-width="5"/></g>
+<text id="digital" class="digital" x="240" y="240" textLength="286" lengthAdjust="spacingAndGlyphs" dominant-baseline="central" text-anchor="middle" style="paint-order:stroke;stroke:var(--face);stroke-width:7px;stroke-linejoin:round"></text>
+</svg><div id="digital-stage" role="img" aria-label="Local clock"><div id="flip" aria-hidden="true"></div><svg id="projection" viewBox="-4 -4 396 104" aria-hidden="true" fill="#ffffff"></svg></div></main><button id="palette" aria-label="Clock appearance" aria-haspopup="dialog"></button><button id="seconds" role="switch" aria-checked="true" aria-label="Show seconds" title="Show seconds"><span aria-hidden="true">:ss</span></button><dialog aria-label="Edit exam names"><form method="dialog"><textarea id="entry" aria-label="Exam names, one per line" placeholder="Exam names, one per line" maxlength="240"></textarea><div class="controls"><button value="cancel" aria-label="Cancel">×</button><button value="save" aria-label="Save exam names">✓</button></div></form></dialog><dialog id="appearance" aria-label="Clock appearance"><section aria-labelledby="glasgow-label"><h2 id="glasgow-label">University of Glasgow</h2><div class="themes" id="glasgow-themes"></div></section><section aria-labelledby="other-label"><h2 id="other-label">Other themes</h2><div class="themes" id="themes"></div></section><button id="handsMode" aria-pressed="true">Hand tips only</button><form method="dialog" class="controls"><button aria-label="Done">✓</button></form></dialog><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const editor=document.querySelector('dialog'), names=el('names'), entry=el('entry');
+try{names.textContent=(localStorage.getItem('clock.examNames')||'').trim()}catch{}
+el('edit').onclick=()=>{entry.value=names.textContent;editor.returnValue='';editor.showModal();entry.focus()};
+editor.onclose=()=>{if(editor.returnValue!=='save')return;names.textContent=entry.value.trim();try{localStorage.setItem('clock.examNames',names.textContent)}catch{}};
+const palettes=[
+ ['University of Glasgow','#080e1a','#101a2a','#c0c7cf','#c2bba4','#65798d','#97a9b4'],
+ ['Glasgow Projector','#011451','#011451','#ffffff','#ffffff','#ffffff','#ffffff'],
+ ['Retro Flip','#151311','#332f2b','#f1dfbd','#d6b783','#aa9c8a','#d6b783'],
+ ['Projector','#000000','#000000','#ffffff','#ffffff','#aaaaaa','#ffffff'],
+ ['Dark Modern','#181818','#222222','#e6e6e6','#83c9ff','#81868b','#dcdcaa'],
+ ['One Dark','#21252b','#282c34','#abb2bf','#61afef','#687384','#e5c07b'],
+ ['Dracula','#21222c','#282a36','#f8f8f2','#bd93f9','#707da8','#ff79c6'],
+ ['Monokai','#20211c','#272822','#f8f8f2','#a6e22e','#828578','#f92672'],
+ ['Nord','#242933','#2e3440','#eceff4','#88c0d0','#758197','#ebcb8b'],
+ ['Tokyo Night','#16161e','#1a1b26','#c0caf5','#7aa2f7','#68749b','#bb9af7'],
+ ['Gruvbox','#1d2021','#282828','#ebdbb2','#fabd2f','#928374','#8ec07c'],
+ ['Solarized Dark','#00212b','#002b36','#eee8d5','#2aa198','#72898f','#b58900'],
+ ['Solarized Light','#eee8d5','#fdf6e3','#384e54','#006e81','#718383','#905c00'],
+ ['GitHub Light','#f6f8fa','#ffffff','#24292f','#0969da','#77828e','#8250df']
+];
+const universityBlue='#011451',white='#ffffff';
+// Dark variants colour the dial. Light variants keep the blue dial and use
+// their secondary shade on the digits, hour hand and selected controls.
+const brandColours=[
+ ['University Blue',universityBlue],['Dark Purple','#4C2683'],['Dark Pink','#A60367'],
+ ['Dark Green','#405D18'],['Dark Blue','#005398'],['Dark Red','#7D2239'],
+ ['Light Purple','#A5A1CE'],['Light Pink','#E98BAF'],['Light Green','#81C071'],
+ ['Light Blue','#4DBBC6'],['Light Yellow','#F2D25C']
+];
+const glasgowVariants=new Map(brandColours);
+for(const [name,shade] of brandColours){
+ const light=name.startsWith('Light '),face=light?universityBlue:shade,accent=light?shade:white;
+ palettes.push([name,universityBlue,face,white,accent,light?shade:white,accent]);
+}
+const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem('clock.'+k);localStorage.setItem('clock.'+k,v)}catch{}};
+const appearance=el('appearance');
+function theme(name){const row=palettes.find(p=>p[0]===name)||palettes[0];document.documentElement.dataset.display=row[0]==='Retro Flip'?'flip':(row[0]==='Projector'||row[0]==='Glasgow Projector')?'projector':'dial';document.documentElement.toggleAttribute('data-glasgow',row===palettes[0]||row[0]==='Glasgow Projector'||glasgowVariants.has(row[0]));['bg','face','ink','accent','muted','other'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,row[i+1]));document.documentElement.style.colorScheme=(!glasgowVariants.has(row[0])&&row[0].includes('Light'))?'light':'dark';document.querySelector('meta[name="theme-color"]').content=row[1];for(const b of appearance.querySelectorAll('.themes button'))b.setAttribute('aria-pressed',b.dataset.theme===row[0])}
+for(const [name,,,,accent] of palettes){const b=document.createElement('button'),dot=document.createElement('span');dot.className='swatch';dot.style.setProperty('--sample',glasgowVariants.get(name)||accent);b.dataset.theme=name;b.append(dot,name==='University of Glasgow'?'Glasgow Original':glasgowVariants.has(name)?'Official '+name:name);b.onclick=()=>{theme(name);pref('theme',name);appearance.close();draw()};el((glasgowVariants.has(name)||name==='University of Glasgow'||name==='Glasgow Projector')?'glasgow-themes':'themes').append(b)}
+// Preserve the full-size dial. Hide the floating mark only if its rectangle
+// would cross the circle. A populated heading always keeps the mark in flow.
+const mark=document.querySelector('.university-mark'), dial=el('clock');
+function fitMark(){
+ if(document.documentElement.dataset.display==='projector'){mark.removeAttribute('data-crowded');return}
+ if(!document.documentElement.hasAttribute('data-glasgow')||names.textContent)return;
+ const b=dial.getBoundingClientRect(), r=Math.min(b.width,b.height)/2,
+       x=b.left+b.width/2,y=b.top+b.height/2,m=mark.getBoundingClientRect(),
+       dx=Math.max(m.left-x,0,x-m.right),dy=Math.max(m.top-y,0,y-m.bottom);
+ mark.toggleAttribute('data-crowded',Math.hypot(dx,dy)<r+4);
+}
+const layoutObserver=new ResizeObserver(fitMark);
+layoutObserver.observe(dial);layoutObserver.observe(mark);
+theme(pref('theme'));
+el('palette').onclick=()=>appearance.showModal();
+function tips(on){el('handsMode').setAttribute('aria-pressed',on);el('hour').setAttribute('d',on?'M240 71V110':'M240 240V96');el('minute').setAttribute('d',on?'M240 33V68':'M240 240V36')}
+tips(pref('tips')!=='false');el('handsMode').onclick=()=>{const on=el('handsMode').getAttribute('aria-pressed')!=='true';tips(on);pref('tips',String(on))};
+for(let i=0;i<60;i++){
+ const major=i%5===0;
+ el('marks').insertAdjacentHTML('beforeend','<path d="M240 21v'+(major?12:5)+'" transform="rotate('+i*6+' 240 240)" stroke="'+(major?'var(--ink)':'var(--muted)')+'" stroke-width="'+(major?2.5:1.3)+'"/>');
+ if(major){const a=i*Math.PI/30;el('numbers').insertAdjacentHTML('beforeend','<text x="'+(240+181*Math.sin(a))+'" y="'+(240-181*Math.cos(a))+'">'+(i/5||12)+'</text>')}
+}
+// Segments are indexed clockwise from the top, then the middle bar.
+const patterns=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+const bars=['6,1 44,1 48,5 41,11 12,11','45,12 50,6 50,43 45,48 40,42 40,18','45,50 50,55 50,90 45,94 40,87 40,56','12,86 39,86 45,94 41,96 6,96 3,92','0,54 5,50 10,56 10,82 3,90 0,86','0,7 5,3 10,13 10,40 5,47 0,42','6,48 12,43 38,43 44,49 38,54 12,54'];
+const tiles=[],groups=[],ns='http://www.w3.org/2000/svg';
+let x=0;
+for(let i=0;i<6;i++){
+ if(i===2||i===4){
+  const sep=document.createElement('span');sep.className=i===4?'separator seconds-part':'separator';sep.textContent=':';el('flip').append(sep);
+  for(const cy of [34,66]){const dot=document.createElementNS(ns,'circle');if(i===4)dot.classList.add('seconds-part');dot.setAttribute('cx',x+5);dot.setAttribute('cy',cy);dot.setAttribute('r',4);el('projection').append(dot)}x+=18;
+ }
+ const tile=document.createElement('span');tile.className=i>=4?'tile seconds-part':'tile';
+ for(const cls of ['top','bottom','top leaf','bottom leaf']){
+  const half=document.createElement('span');half.className='half '+cls;half.append(document.createElement('i'));tile.append(half);
+ }
+ el('flip').append(tile);tiles.push(tile);
+ const g=document.createElementNS(ns,'g');if(i>=4)g.classList.add('seconds-part');g.setAttribute('transform','translate('+x+' 0)');x+=60;
+ for(const points of bars){const bar=document.createElementNS(ns,'polygon');bar.setAttribute('points',points);g.append(bar)}
+ el('projection').append(g);groups.push(g);
+}
+function renderDigital(v){
+ const mode=document.documentElement.dataset.display;
+ if(mode==='dial')return;
+ el('digital-stage').setAttribute('aria-label','Local time '+v);
+ Array.from(v.replaceAll(':','')).forEach((num,i)=>{
+  if(mode==='projector'){
+   const g=groups[i];if(g.dataset.digit===num)return;g.dataset.digit=num;
+   Array.from(g.children).forEach((bar,j)=>bar.style.display=patterns[+num].includes('abcdefg'[j])?'':'none');
+  }else{
+   const tile=tiles[i],old=tile.dataset.digit;if(old===num)return;tile.dataset.digit=num;
+   tile.classList.remove('turn');const halves=tile.querySelectorAll('i');
+   [num,num,old||num,num].forEach((v,j)=>halves[j].textContent=v);
+   if(old!==undefined&&!document.hidden){void tile.offsetWidth;tile.classList.add('turn')}
+  }
+ });
+}
+let angles=s=>[s%43200/120,s%3600/10],wake;
+let showSeconds=pref('seconds')!=='false';
+function syncSeconds(){
+ document.documentElement.toggleAttribute('data-no-seconds',!showSeconds);
+ el('seconds').setAttribute('aria-checked',String(showSeconds));
+ el('projection').setAttribute('viewBox',showSeconds?'-4 -4 396 104':'-4 -4 256 104');
+ el('digital').setAttribute('textLength',showSeconds?'286':'240');
+}
+el('seconds').onclick=()=>{showSeconds=!showSeconds;pref('seconds',String(showSeconds));syncSeconds();draw()};
+syncSeconds();
+function draw(){
+ clearTimeout(wake);
+ const d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds(),v=(showSeconds?[h,m,s]:[h,m]).map(n=>String(n).padStart(2,'0')).join(':');
+ const [ha,ma]=angles(h*3600+m*60+s);
+ el('hour').setAttribute('transform','rotate('+ha+' 240 240)');el('minute').setAttribute('transform','rotate('+ma+' 240 240)');
+ renderDigital(v);el('digital').textContent=v;el('clock').setAttribute('aria-label','Local time '+v);
+ if(!document.hidden)wake=setTimeout(draw,1000-Date.now()%1000);
+}
+draw();document.addEventListener('visibilitychange',draw);window.addEventListener('pageshow',draw);window.addEventListener('focus',draw);
+async function useNativeAngles(){try{
+ const {instance}=await WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABhoCAgAABYAF/AXwCuoCAgAACA2Vudg9fX2xpbmVhcl9tZW1vcnkCAAADZW52GV9faW5kaXJlY3RfZnVuY3Rpb25fdGFibGUBcAAAA4OAgIAAAgAAB52AgIAAAgpob3VyX2FuZ2xlAAAMbWludXRlX2FuZ2xlAAEKqoCAgAACFAAgAEHA0QJwuEQAAAAAAABeQKMLEwAgAEGQHHC4RAAAAAAAACRAowsAtICAgAAHbGlua2luZwIIpYCAgAADAKQBAApob3VyX2FuZ2xlAKQBAQxtaW51dGVfYW5nbGUFkAEAAK+AgIAACXByb2R1Y2VycwEMcHJvY2Vzc2VkLWJ5AQ5Ib21lYnJldyBjbGFuZwYyMy4xLjMAlIGAgAAPdGFyZ2V0X2ZlYXR1cmVzCCsLYnVsay1tZW1vcnkrD2J1bGstbWVtb3J5LW9wdCsWY2FsbC1pbmRpcmVjdC1vdmVybG9uZysKbXVsdGl2YWx1ZSsPbXV0YWJsZS1nbG9iYWxzKxNub250cmFwcGluZy1mcHRvaW50Kw9yZWZlcmVuY2UtdHlwZXMrCHNpZ24tZXh0'),c=>c.charCodeAt(0)),{env:{__linear_memory:new WebAssembly.Memory({initial:1}),__indirect_function_table:new WebAssembly.Table({initial:0,element:'anyfunc'})}});
+ angles=s=>[instance.exports.hour_angle(s),instance.exports.minute_angle(s)];draw();
+}catch{/* The immediate clock remains active when WebAssembly is unavailable. */}}
+useNativeAngles();
+</script></body></html>

@@ -169,6 +169,20 @@ layoutObserver.observe(dial);layoutObserver.observe(mark);
 theme(pref('theme'));
 el('uni-view').onclick=()=>{universityView=document.documentElement.dataset.display==='dial'?'digital':'analogue';pref('universityView',universityView);theme(currentTheme);fitMark();draw()};
 el('palette').onclick=()=>appearance.showModal();
+function onBackdrop(event){
+ if(event.target!==appearance)return false;
+ const rect=appearance.getBoundingClientRect();
+ return event.clientX<rect.left||event.clientX>=rect.right||event.clientY<rect.top||event.clientY>=rect.bottom;
+}
+let pressedOutside=false;
+appearance.addEventListener('pointerdown',event=>{pressedOutside=event.isPrimary&&event.button===0&&onBackdrop(event)});
+appearance.addEventListener('pointercancel',()=>{pressedOutside=false});
+appearance.addEventListener('click',event=>{
+ const dismiss=pressedOutside&&onBackdrop(event);
+ pressedOutside=false;
+ if(dismiss)appearance.close();
+});
+appearance.addEventListener('close',()=>{pressedOutside=false});
 function tips(on){el('handsMode').setAttribute('aria-pressed',on);el('hour').setAttribute('d',on?'M240 71V110':'M240 240V96');el('minute').setAttribute('d',on?'M240 33V68':'M240 240V36')}
 tips(pref('tips')!=='false');el('handsMode').onclick=()=>{const on=el('handsMode').getAttribute('aria-pressed')!=='true';tips(on);pref('tips',String(on))};
 for(let i=0;i<60;i++){

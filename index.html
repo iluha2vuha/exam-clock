@@ -3,25 +3,21 @@
 :root{--bg:#080e1a;--face:#101a2a;--ink:#c0c7cf;--accent:#c2bba4;--muted:#65798d;--other:#97a9b4;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-header{position:relative}h1{font-size:clamp(20px,3vw,44px);font-weight:520;text-align:center;white-space:pre-line;overflow-wrap:anywhere;margin:0;max-height:30vh;overflow:auto}h1:not(:empty){padding:6px 48px}
+header{position:relative;height:0}
 #clock{width:100%;height:100%;min-height:0;display:block}.num{font-size:24px;fill:var(--ink);font-weight:480}.digital{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:64px;fill:var(--accent);font-weight:550;font-variant-numeric:tabular-nums}
-button{font:inherit;cursor:pointer;touch-action:manipulation}#edit,#palette{position:fixed;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;color:var(--muted)}
-#edit{right:max(4px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top))}#edit svg{width:19px}#palette{left:max(4px,env(safe-area-inset-left));bottom:max(4px,env(safe-area-inset-bottom))}#palette:before,.swatch{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--face),0 0 0 3px var(--muted)}
+button{font:inherit;cursor:pointer;touch-action:manipulation}#palette{position:fixed;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;color:var(--muted)}
+#palette{left:max(4px,env(safe-area-inset-left));bottom:max(4px,env(safe-area-inset-bottom))}#palette:before,.swatch{content:"";width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--face),0 0 0 3px var(--muted)}
 button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent)}dialog{border:1px solid var(--muted);background:var(--face);color:var(--ink);border-radius:18px;width:min(360px,92vw);padding:16px}dialog::backdrop{background:#0006}textarea{width:100%;resize:vertical;min-height:85px;font:inherit;padding:10px;border:1px solid var(--muted);border-radius:10px;background:var(--bg);color:inherit}.controls{display:flex;justify-content:space-between;margin-top:12px}.controls button{width:44px;height:44px;border:0;border-radius:50%;font-size:22px;background:var(--bg);color:var(--ink)}.controls button:last-child{background:var(--accent);color:var(--bg)}
 #appearance{margin:auto auto max(52px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));width:min(335px,94vw);max-height:78dvh;overflow:auto}.themes{display:grid;grid-template-columns:1fr 1fr;gap:4px}.themes button,#handsMode{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;text-align:left;padding:7px;font-size:14px}#appearance h2{font-size:15px;font-weight:650;margin:0 0 8px}#appearance section+section{margin-top:16px}.themes button{min-width:0;overflow-wrap:anywhere}.themes [aria-pressed=true]{border-color:var(--accent)}.swatch{flex:none;width:13px;height:13px;background:var(--sample)}#handsMode{width:100%;margin-top:8px;border-top:1px solid var(--muted);border-radius:0;justify-content:space-between}#handsMode:after{content:'○'}#handsMode[aria-pressed=true]:after{content:'●';color:var(--accent)}
 @font-face{font-family:"Noto Sans";src:url("fonts/NotoSans.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
 .university-mark{display:none}
 [data-glasgow] body,[data-glasgow] .digital{font-family:"Noto Sans",sans-serif}
-[data-glasgow] .digital,[data-glasgow] h1{font-weight:600}
-[data-glasgow] .university-mark{display:block;position:relative;overflow:hidden;width:clamp(150px,15vw,240px);aspect-ratio:2.5;pointer-events:none;margin:clamp(12px,1.8vw,25px)}
+[data-glasgow] .digital{font-weight:600}
+[data-glasgow] .university-mark{display:block;position:absolute;top:0;left:0;overflow:hidden;width:clamp(150px,15vw,240px);aspect-ratio:2.5;pointer-events:none;margin:clamp(12px,1.8vw,25px)}
 .university-mark img{filter:url(#clear-logo-matte);width:120%;height:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
-[data-glasgow] header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
-[data-glasgow] h1:not(:empty){padding:0 48px 0 8px;text-align:left}
-@media (max-width:560px){[data-glasgow] header{grid-template-columns:1fr}[data-glasgow] h1:not(:empty){padding:0 12px 8px;text-align:center}}
-/* An empty heading reserves no rows. Float the mark in the unused corner. */
-header:has(#names:empty){height:0}
-header:has(#names:empty) .university-mark{position:absolute;top:0;left:0}
-header:has(#names:empty) .university-mark[data-crowded]{visibility:hidden}
+header{height:0}
+header .university-mark{position:absolute;top:0;left:0}
+header .university-mark[data-crowded]{visibility:hidden}
 .themes [aria-pressed=true]::after{content:"✓";margin-left:auto;font-weight:700}
 [data-glasgow] #entry::placeholder{color:var(--ink);opacity:.86}
 
@@ -49,36 +45,38 @@ header:has(#names:empty) .university-mark[data-crowded]{visibility:hidden}
 .tile:not(.turn) .leaf{display:none}
 @media(prefers-reduced-motion:reduce){.tile.turn .leaf{display:none;animation:none}}
 
-#seconds{position:fixed;left:calc(max(4px,env(safe-area-inset-left)) + 46px);bottom:max(4px,env(safe-area-inset-bottom));z-index:2;height:44px;min-width:52px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center}
-#seconds span{display:flex;align-items:center;justify-content:space-between;gap:4px;border:1px solid var(--muted);border-radius:20px;padding:3px 5px;font:600 12px/1.2 sans-serif;font-variant-numeric:tabular-nums}
-#seconds span:after{content:"";width:10px;height:10px;box-sizing:border-box;border:1px solid currentColor;border-radius:50%}#seconds[aria-checked=true] span:after{background:var(--accent)}
+#appearance .setting{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;padding:6px 2px;cursor:pointer}
+.setting::after{content:"";width:32px;height:18px;box-sizing:border-box;border:1px solid var(--muted);border-radius:16px;background:radial-gradient(circle at 8px 50%,var(--muted) 5px,transparent 6px)}
+.setting[aria-checked=true]::after{background:radial-gradient(circle at 23px 50%,var(--bg) 5px,transparent 6px),var(--accent);border-color:var(--accent)}
+#appearance [hidden]{display:none}.display-settings{border-bottom:1px solid var(--muted);margin-bottom:12px;padding-bottom:6px}
+[data-glasgow][data-display=projector] main{background:var(--face)}
+[data-glasgow][data-display=projector] #projection{fill:var(--accent)}
+[data-theme="Pink Symphony"] main{background:radial-gradient(ellipse at 50% 36%,#361b34,#1e1120 72%)}
+[data-theme="Pink Symphony"] #clock>circle{fill:url(#rose-face)}
 [data-no-seconds] .seconds-part{display:none}
 [data-no-seconds][data-display=flip] #flip{font-size:min(23cqw,60cqh)}
 [data-no-seconds][data-display=projector] #projection{width:min(91cqw,245cqh)}
 [data-no-seconds] #digital{font-size:82px}
-</style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs>
+#appearance h3{font-size:14px;font-weight:550;margin:0 0 6px}</style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><linearGradient id="rose-face" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#40233b"/><stop offset="1" stop-color="#281627"/></linearGradient>
 <!-- Key out the sampled navy matte at display time. The source artwork stays intact. -->
 <filter id="clear-logo-matte" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
 <feFlood flood-color="#00144f" result="matte"/><feBlend in="SourceGraphic" in2="matte" mode="difference"/>
 <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 12 12 0 -0.9" result="coverage"/>
 <feComposite in="SourceGraphic" in2="coverage" operator="in"/>
-</filter></defs></svg><main><header><div class="university-mark"><img src="glasgow-logo.png" alt="University of Glasgow" width="1400" height="1000"></div><h1 id="names"></h1><button id="edit" aria-label="Edit exam names" title="Edit exam names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="m4 20 1-5L16 4a2.1 2.1 0 0 1 4 4L9 19Z"/><path d="m14 6 4 4"/></svg></button></header><svg viewBox="9 9 462 462" role="img" aria-label="Local clock" id="clock">
+</filter></defs></svg><main><header><div class="university-mark"><img src="glasgow-logo.png" alt="University of Glasgow" width="1400" height="1000"></div></header><svg viewBox="9 9 462 462" role="img" aria-label="Local clock" id="clock">
 <circle cx="240" cy="240" r="229" fill="var(--face)" stroke="var(--muted)" stroke-width="1.5"/>
 <g id="marks" stroke-linecap="round"></g><g id="numbers" class="num" text-anchor="middle" dominant-baseline="central"></g>
 <g stroke-linecap="round"><path id="hour" d="M240 71V110" stroke="var(--other)" stroke-width="9"/><path id="minute" d="M240 33V68" stroke="var(--ink)" stroke-width="5"/></g>
 <text id="digital" class="digital" x="240" y="240" textLength="286" lengthAdjust="spacingAndGlyphs" dominant-baseline="central" text-anchor="middle" style="paint-order:stroke;stroke:var(--face);stroke-width:7px;stroke-linejoin:round"></text>
-</svg><div id="digital-stage" role="img" aria-label="Local clock"><div id="flip" aria-hidden="true"></div><svg id="projection" viewBox="-4 -4 396 104" aria-hidden="true" fill="#ffffff"></svg></div></main><button id="palette" aria-label="Clock appearance" aria-haspopup="dialog"></button><button id="seconds" role="switch" aria-checked="true" aria-label="Show seconds" title="Show seconds"><span aria-hidden="true">:ss</span></button><dialog aria-label="Edit exam names"><form method="dialog"><textarea id="entry" aria-label="Exam names, one per line" placeholder="Exam names, one per line" maxlength="240"></textarea><div class="controls"><button value="cancel" aria-label="Cancel">×</button><button value="save" aria-label="Save exam names">✓</button></div></form></dialog><dialog id="appearance" aria-label="Clock appearance"><section aria-labelledby="glasgow-label"><h2 id="glasgow-label">University of Glasgow</h2><div class="themes" id="glasgow-themes"></div></section><section aria-labelledby="other-label"><h2 id="other-label">Other themes</h2><div class="themes" id="themes"></div></section><button id="handsMode" aria-pressed="true">Hand tips only</button><form method="dialog" class="controls"><button aria-label="Done">✓</button></form></dialog><script>
+</svg><div id="digital-stage" role="img" aria-label="Local clock"><div id="flip" aria-hidden="true"></div><svg id="projection" viewBox="-4 -4 396 104" aria-hidden="true" fill="#ffffff"></svg></div></main><button id="palette" aria-label="Clock appearance" aria-haspopup="dialog"></button><dialog id="appearance" aria-label="Clock appearance"><div class="display-settings"><button id="seconds" class="setting" role="switch" aria-checked="true">Show seconds</button><button id="uni-view" class="setting" role="switch" aria-checked="false">Digital view</button></div><section aria-labelledby="glasgow-label"><h2 id="glasgow-label">University of Glasgow</h2><div class="themes" id="glasgow-themes"></div></section><section aria-labelledby="other-label"><h2 id="other-label">Other themes</h2><section aria-labelledby="featured-label"><h3 id="featured-label">Featured</h3><div class="themes" id="featured-themes"></div></section><section aria-labelledby="more-label"><h3 id="more-label">More themes</h3><div class="themes" id="themes"></div></section></section><button id="handsMode" aria-pressed="true">Hand tips only</button><form method="dialog" class="controls"><button aria-label="Done">✓</button></form></dialog><script>
 'use strict';
 const el=id=>document.getElementById(id);
-const editor=document.querySelector('dialog'), names=el('names'), entry=el('entry');
-try{names.textContent=(localStorage.getItem('clock.examNames')||'').trim()}catch{}
-el('edit').onclick=()=>{entry.value=names.textContent;editor.returnValue='';editor.showModal();entry.focus()};
-editor.onclose=()=>{if(editor.returnValue!=='save')return;names.textContent=entry.value.trim();try{localStorage.setItem('clock.examNames',names.textContent)}catch{}};
 const palettes=[
  ['University of Glasgow','#080e1a','#101a2a','#c0c7cf','#c2bba4','#65798d','#97a9b4'],
  ['Glasgow Projector','#011451','#011451','#ffffff','#ffffff','#ffffff','#ffffff'],
  ['Retro Flip','#151311','#332f2b','#f1dfbd','#d6b783','#aa9c8a','#d6b783'],
  ['Projector','#000000','#000000','#ffffff','#ffffff','#aaaaaa','#ffffff'],
+ ['Pink Symphony','#1e1120','#302032','#f6dae5','#ffb4ce','#b898ae','#d0b0ef'],
  ['Dark Modern','#181818','#222222','#e6e6e6','#83c9ff','#81868b','#dcdcaa'],
  ['One Dark','#21252b','#282c34','#abb2bf','#61afef','#687384','#e5c07b'],
  ['Dracula','#21222c','#282a36','#f8f8f2','#bd93f9','#707da8','#ff79c6'],
@@ -106,14 +104,29 @@ for(const [name,shade] of brandColours){
 }
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem('clock.'+k);localStorage.setItem('clock.'+k,v)}catch{}};
 const appearance=el('appearance');
-function theme(name){const row=palettes.find(p=>p[0]===name)||palettes[0];document.documentElement.dataset.display=row[0]==='Retro Flip'?'flip':(row[0]==='Projector'||row[0]==='Glasgow Projector')?'projector':'dial';document.documentElement.toggleAttribute('data-glasgow',row===palettes[0]||row[0]==='Glasgow Projector'||glasgowVariants.has(row[0]));['bg','face','ink','accent','muted','other'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,row[i+1]));document.documentElement.style.colorScheme=(!glasgowVariants.has(row[0])&&row[0].includes('Light'))?'light':'dark';document.querySelector('meta[name="theme-color"]').content=row[1];for(const b of appearance.querySelectorAll('.themes button'))b.setAttribute('aria-pressed',b.dataset.theme===row[0])}
-for(const [name,,,,accent] of palettes){const b=document.createElement('button'),dot=document.createElement('span');dot.className='swatch';dot.style.setProperty('--sample',glasgowVariants.get(name)||accent);b.dataset.theme=name;b.append(dot,name==='University of Glasgow'?'Glasgow Original':glasgowVariants.has(name)?'Official '+name:name);b.onclick=()=>{theme(name);pref('theme',name);appearance.close();draw()};el((glasgowVariants.has(name)||name==='University of Glasgow'||name==='Glasgow Projector')?'glasgow-themes':'themes').append(b)}
+const featured=new Set(['Projector','Pink Symphony']);
+function isUniversity(name){return name==='University of Glasgow'||name==='Glasgow Projector'||glasgowVariants.has(name)}
+function chooseDisplay(name,view){
+ if(isUniversity(name))return (view==='digital'||(view!=='analogue'&&name==='Glasgow Projector'))?'projector':'dial';
+ return name==='Projector'?'projector':name==='Retro Flip'?'flip':'dial';
+}
+let currentTheme,universityView=pref('universityView');
+function theme(name){
+ const row=palettes.find(p=>p[0]===name)||palettes[0];
+ currentTheme=row[0];
+ const root=document.documentElement,mode=chooseDisplay(currentTheme,universityView);
+ root.dataset.display=mode;root.dataset.theme=currentTheme;
+ root.toggleAttribute('data-glasgow',isUniversity(currentTheme));
+ el('uni-view').hidden=!isUniversity(currentTheme);
+ el('uni-view').setAttribute('aria-checked',String(mode==='projector'));
+ ['bg','face','ink','accent','muted','other'].forEach((k,i)=>document.documentElement.style.setProperty('--'+k,row[i+1]));document.documentElement.style.colorScheme=(!glasgowVariants.has(row[0])&&row[0].includes('Light'))?'light':'dark';document.querySelector('meta[name="theme-color"]').content=row[1];for(const b of appearance.querySelectorAll('.themes button'))b.setAttribute('aria-pressed',b.dataset.theme===row[0])}
+for(const [name,,,,accent] of palettes){const b=document.createElement('button'),dot=document.createElement('span');dot.className='swatch';dot.style.setProperty('--sample',glasgowVariants.get(name)||accent);b.dataset.theme=name;b.append(dot,name==='University of Glasgow'?'Glasgow Original':glasgowVariants.has(name)?'Official '+name:name);b.onclick=()=>{theme(name);pref('theme',name);appearance.close();draw()};el((glasgowVariants.has(name)||name==='University of Glasgow'||name==='Glasgow Projector')?'glasgow-themes':featured.has(name)?'featured-themes':'themes').append(b)}
 // Preserve the full-size dial. Hide the floating mark only if its rectangle
 // would cross the circle. A populated heading always keeps the mark in flow.
 const mark=document.querySelector('.university-mark'), dial=el('clock');
 function fitMark(){
  if(document.documentElement.dataset.display==='projector'){mark.removeAttribute('data-crowded');return}
- if(!document.documentElement.hasAttribute('data-glasgow')||names.textContent)return;
+ if(!document.documentElement.hasAttribute('data-glasgow'))return;
  const b=dial.getBoundingClientRect(), r=Math.min(b.width,b.height)/2,
        x=b.left+b.width/2,y=b.top+b.height/2,m=mark.getBoundingClientRect(),
        dx=Math.max(m.left-x,0,x-m.right),dy=Math.max(m.top-y,0,y-m.bottom);
@@ -122,6 +135,7 @@ function fitMark(){
 const layoutObserver=new ResizeObserver(fitMark);
 layoutObserver.observe(dial);layoutObserver.observe(mark);
 theme(pref('theme'));
+el('uni-view').onclick=()=>{universityView=document.documentElement.dataset.display==='dial'?'digital':'analogue';pref('universityView',universityView);theme(currentTheme);fitMark();draw()};
 el('palette').onclick=()=>appearance.showModal();
 function tips(on){el('handsMode').setAttribute('aria-pressed',on);el('hour').setAttribute('d',on?'M240 71V110':'M240 240V96');el('minute').setAttribute('d',on?'M240 33V68':'M240 240V36')}
 tips(pref('tips')!=='false');el('handsMode').onclick=()=>{const on=el('handsMode').getAttribute('aria-pressed')!=='true';tips(on);pref('tips',String(on))};

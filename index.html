@@ -152,7 +152,7 @@ for(const name of [...featured,...palettes.map(row=>row[0]).filter(id=>!featured
  dot.className='swatch';dot.style.setProperty('--sample',glasgowVariants.get(name)||resolveTheme(name)[4]);
  b.dataset.theme=name;b.append(dot,themeLabel(name));
  if(name===defaultTheme){const badge=document.createElement('small');badge.textContent='Official Theme';b.append(badge)}
- b.onclick=()=>{theme(name);pref('theme',name);appearance.close();draw()};
+ b.onclick=()=>{theme(name);pref('theme',name);draw()};
  el(featured.includes(name)?'featured-themes':isUniversity(name)?'glasgow-themes':'themes').append(b);
 }
 // Preserve the full-size dial. Hide the floating mark only if its rectangle

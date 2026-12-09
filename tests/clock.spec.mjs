@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 const menu=p=>p.getByRole('dialog',{name:'Clock appearance'});
 const open=p=>p.getByRole('button',{name:'Clock appearance'}).click();
-const select=async(p,id)=>{await open(p);await menu(p).locator(`[data-theme="${id}"]`).click()};
+const select=async(p,id)=>{await open(p);await menu(p).locator(`[data-theme="${id}"]`).click();await menu(p).getByRole('button',{name:'Done'}).click()};
 const foreground=p=>p.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
 const fixed=async(p,iso)=>{await p.clock.setFixedTime(new Date(iso));await foreground(p)};
 test.beforeEach(async({page})=>{await page.goto('/');await expect(page.locator('#digital')).toHaveText(/^\d\d:\d\d:\d\d$/)});
@@ -25,10 +25,11 @@ test('every theme renders, persists, and exposes only applicable controls',async
  for(const {id,uni} of catalogue){
   await menu(p).locator(`button[data-theme="${id}"]`).click();
   await expect(p.locator('html')).toHaveAttribute('data-theme',id);
+  if(id==='Nixie Workshop')await expect(p.locator('html')).toHaveAttribute('data-display','nixie');
   const mode=await p.locator('html').getAttribute('data-display');
   const display=p.locator({dial:'#digital',projector:'#projection',flip:'#flip',nixie:'#workshop .lit'}[mode]).first();
   await expect(display).toBeVisible();
-  await open(p);await expect(menu(p).locator(`[data-theme="${id}"]`)).toHaveAttribute('aria-pressed','true');
+  await expect(menu(p)).toBeVisible();await expect(menu(p).locator(`[data-theme="${id}"]`)).toHaveAttribute('aria-pressed','true');
   expect(await p.locator('#uni-view').isVisible()).toBe(uni);
  }
  await p.reload();await expect(p.locator('html')).toHaveAttribute('data-theme',catalogue.at(-1).id);
@@ -97,4 +98,16 @@ test('optional tube renderer failure cannot freeze the clock',async({page:p})=>{
  await p.evaluate(()=>{document.getElementById('workshop').setTime=()=>{throw new Error('simulated renderer failure')}});
  await fixed(p,'2026-12-09T08:14:52Z');await expect(p.locator('#projection')).toBeVisible();
  await fixed(p,'2026-12-09T08:14:53Z');await expect(p.locator('#digital-stage')).toHaveAttribute('aria-label','Local time 08:14:53');
+});
+
+test('preview multiple themes before dismissing and keep the last one',async({page:p})=>{
+ await open(p);
+ for(const id of ['Projector','Nixie Workshop','Dark Purple']){
+  const choice=menu(p).locator('[data-theme="'+id+'"]');
+  await choice.click();await expect(menu(p)).toBeVisible();
+  await expect(choice).toHaveAttribute('aria-pressed','true');
+  await expect(p.locator('html')).toHaveAttribute('data-theme',id);
+ }
+ await p.mouse.click(900,100);await expect(menu(p)).toBeHidden();
+ await p.reload();await expect(p.locator('html')).toHaveAttribute('data-theme','Dark Purple');
 });
